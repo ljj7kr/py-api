@@ -1,0 +1,36 @@
+[project]
+name = "py-api"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "fastapi==0.135.1",
+    "uvicorn==0.41.0",
+    "pydantic==2.12.*",
+    "pydantic-settings",
+    "sqlalchemy==2.0.48",
+    "alembic==1.18.4",
+    "httpx==0.28.1",
+    "pymysql",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.0.2",
+    "ruff",
+    "pyright",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pyright]
+pythonVersion = "3.13"
+typeCheckingMode = "standard"
+include = ["app", "tests"]
